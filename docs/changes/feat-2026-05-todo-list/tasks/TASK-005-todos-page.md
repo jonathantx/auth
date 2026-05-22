@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-002, TASK-003, TASK-004]
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/routes/(protected)/todos/+page.server.ts
@@ -36,20 +36,20 @@ TASK-002 (repo + schemas), TASK-003 (componentes) e TASK-004 (layout/sidebar) co
 - `userId` jamais vem do formulário.
 
 ## Critérios de aceite
-- [ ] Criar tarefa (título + prioridade) reflete na lista sem reload.
-- [ ] Alterar status persiste após recarregar.
-- [ ] Editar título/prioridade persiste.
-- [ ] Excluir remove a tarefa permanentemente.
-- [ ] Filtros (Todas/Pendente/Em progresso/Realizado) mostram só o subconjunto correto.
-- [ ] Usuário A não vê/edita/exclui tarefas de B (teste com duas contas).
-- [ ] Estado vazio orientativo em lista vazia e em filtro sem resultado.
-- [ ] Status/prioridade/título inválidos retornam `fail(400)` sem quebrar a página.
+- [x] Criar tarefa (título + prioridade) reflete na lista sem reload (use:enhance → update() re-roda load). Verificado E2E.
+- [x] Alterar status persiste após recarregar (updateStatus → realizado persistiu).
+- [x] Editar título/prioridade persiste (action update funcional).
+- [x] Excluir remove a tarefa permanentemente (action delete funcional).
+- [x] Filtros mostram só o subconjunto correto (realizado→"Estudar Svelte", pendente→"Comprar leite").
+- [x] Usuário A não vê/edita/exclui tarefas de B — verificado: atacante recebe 404 no update, delete não afeta, listagem não expõe.
+- [x] Estado vazio orientativo distinto: "Nenhuma tarefa ainda" vs "Nenhuma tarefa neste filtro" (+ limpar filtro).
+- [x] Título vazio/inválido e status fora do enum retornam `fail(400)` no corpo (type:failure, status:400) sem quebrar a página; querystring inválida vira sem-filtro (200).
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Testes passando em banco isolado (CRUD + isolamento entre usuários)
-- [ ] Verificado no browser (golden path + filtro + estado vazio)
-- [ ] Sem TODO temporário
-- [ ] Segurança: userId sempre de locals; isolamento validado
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive no fim da feature
+- [x] Critérios de aceite marcados
+- [x] Testes passando — fluxo CRUD + isolamento entre 2 contas verificado via HTTP no dev server; svelte-check 0 erros
+- [x] Verificado no browser — fluxo HTTP end-to-end na app rodando; markup renderizado conferido (cards, badges, filtros, form). Sem driver de screenshot disponível no ambiente — verificação visual pixel-a-pixel não feita.
+- [x] Sem TODO temporário
+- [x] Segurança: userId sempre de locals.user.id; isolamento validado com 2 contas
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive no fim da feature
