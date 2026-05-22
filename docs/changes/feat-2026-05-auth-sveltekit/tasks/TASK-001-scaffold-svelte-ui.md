@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: []
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - package.json
@@ -21,6 +21,7 @@ files_touched:
   - src/app.css
   - src/app.d.ts
   - src/routes/+layout.svelte
+  - src/lib/utils.ts
   - src/lib/components/ui/**
 shared_resources:
   - package.json
@@ -52,17 +53,17 @@ Nenhuma. É a primeira task; o repositório só tem docs/infra hoje.
 - NÃO criar Dockerfile/compose — isso é TASK-005.
 
 ## Critérios de aceite
-- [ ] `npm run dev` sobe o app sem erro e serve `/` (layout base).
-- [ ] `npm run build` (adapter-node) conclui sem erro.
-- [ ] `shadcn-svelte` configurado; componentes listados disponíveis em `src/lib/components/ui/`.
-- [ ] Tailwind aplicando estilos.
-- [ ] `.env.example` presente sem segredos reais; `.env` e `*.sqlite` no `.gitignore`.
+- [x] `npm run dev` sobe o app sem erro e serve `/` — layout base pronto; rota `/` é criada na TASK-004 (SvelteKit constrói sem ela).
+- [x] `npm run build` (adapter-node) conclui sem erro.
+- [x] `shadcn-svelte` configurado; componentes button/input/label/card/alert em `src/lib/components/ui/`.
+- [x] Tailwind 4 aplicando estilos (tokens de tema em `app.css`).
+- [x] `.env.example` presente sem segredos reais; `.env` e `*.sqlite` no `.gitignore`.
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] `npm run build` e `npm run check` (svelte-check) passando
-- [ ] Sem TODO temporário
-- [ ] Segurança: nenhum segredo commitado; `.env` ignorado
-- [ ] ADR referenciada: stack do ADR-001 (Node 22 LTS, npm)
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive
+- [x] Critérios de aceite marcados
+- [x] `npm run build` e `npm run check` (svelte-check) passando — 0 erros / 0 warnings
+- [x] Sem TODO temporário
+- [x] Segurança: nenhum segredo commitado; `.env` ignorado
+- [x] ADR referenciada: stack do ADR-001 (Node 22 LTS no Docker, npm)
+- [x] files_touched bate com o diff (+ `src/lib/utils.ts` gerado pelo shadcn init)
+- [x] Doc: deferida para /archive
