@@ -1,3 +1,8 @@
+---
+title: "ADR-002 - Topologia Docker para o SQLite persistente"
+description: "Decisao sobre compose, volume Docker e persistencia SQLite do app."
+---
+
 # ADR-002 — Topologia Docker para o SQLite persistente
 
 **Status:** Aceito

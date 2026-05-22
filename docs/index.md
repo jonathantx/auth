@@ -17,12 +17,11 @@ idea -> PRD -> SPEC -> tasks -> implementation -> archive
 
 - [Constitution](./explanation/constitution.md) — project rules for humans and AI agents.
 - [Changelog](./CHANGELOG.md) — delivered changes.
-- `docs/changes/` — active and delivered changes.
-- `docs/adr/` — architectural decisions.
+- [Change entregue: auth-sveltekit](./changes/feat-2026-05-auth-sveltekit/README.md) — archive da feature com PRD, SPEC, plano e tasks.
+- ADRs: [Better Auth + SQLite](./adr/ADR-001-auth-stack-better-auth-sqlite.md) · [SQLite em Docker](./adr/ADR-002-sqlite-docker-volume.md)
 
 ## App
 
 - [Arquitetura](./explanation/architecture.md) — como a autenticação está estruturada.
 - Guides: [Rodar localmente](./guides/run-locally.md) · [Rodar via Docker](./guides/run-with-docker.md)
 - Reference: [Rotas](./reference/routes.md) · [Configuração](./reference/configuration.md)
-

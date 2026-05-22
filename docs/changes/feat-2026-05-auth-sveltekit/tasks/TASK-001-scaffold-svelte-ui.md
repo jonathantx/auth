@@ -1,4 +1,5 @@
 ---
+title: "TASK-001 — Scaffold SvelteKit + Tailwind + shadcn-svelte"
 type: task
 id: TASK-001
 slug: auth-sveltekit

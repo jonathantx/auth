@@ -4,6 +4,28 @@
 import { betterAuth } from 'better-auth';
 import { getMigrations } from 'better-auth/db/migration';
 import Database from 'better-sqlite3';
+import { existsSync, readFileSync } from 'node:fs';
+
+function loadLocalEnv() {
+	if (!existsSync('.env')) return;
+
+	const env = readFileSync('.env', 'utf8');
+
+	for (const line of env.split('\n')) {
+		const trimmed = line.trim();
+		if (!trimmed || trimmed.startsWith('#')) continue;
+
+		const separator = trimmed.indexOf('=');
+		if (separator === -1) continue;
+
+		const key = trimmed.slice(0, separator).trim();
+		const value = trimmed.slice(separator + 1).trim().replace(/^['"]|['"]$/g, '');
+
+		process.env[key] ??= value;
+	}
+}
+
+loadLocalEnv();
 
 const databasePath = process.env.DATABASE_PATH ?? './auth.sqlite';
 

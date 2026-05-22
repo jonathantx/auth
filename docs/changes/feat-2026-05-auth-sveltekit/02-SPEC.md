@@ -1,4 +1,5 @@
 ---
+title: "SPEC — Sistema de autenticação com SvelteKit"
 type: spec
 kind: feature
 slug: auth-sveltekit

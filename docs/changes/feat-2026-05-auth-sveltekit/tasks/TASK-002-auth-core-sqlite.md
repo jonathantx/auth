@@ -1,4 +1,5 @@
 ---
+title: "TASK-002 — Instância Better Auth + SQLite + migração"
 type: task
 id: TASK-002
 slug: auth-sveltekit

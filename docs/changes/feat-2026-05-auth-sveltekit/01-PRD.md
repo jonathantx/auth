@@ -1,4 +1,5 @@
 ---
+title: "PRD — Sistema de autenticação com SvelteKit"
 type: prd
 kind: feature
 slug: auth-sveltekit

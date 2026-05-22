@@ -1,4 +1,5 @@
 ---
+title: "TASK-005 — Docker: imagem do app + SQLite em volume"
 type: task
 id: TASK-005
 slug: auth-sveltekit

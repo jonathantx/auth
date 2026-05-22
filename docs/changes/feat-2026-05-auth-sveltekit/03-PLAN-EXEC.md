@@ -1,4 +1,5 @@
 ---
+title: "PLAN-EXEC — Sistema de autenticação com SvelteKit"
 type: plan
 slug: auth-sveltekit
 spec: ../02-SPEC.md

@@ -1,4 +1,5 @@
 ---
+title: "TASK-003 — Hooks de sessão + guard de rota protegida"
 type: task
 id: TASK-003
 slug: auth-sveltekit

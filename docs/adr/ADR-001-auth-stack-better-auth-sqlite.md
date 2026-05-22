@@ -1,3 +1,8 @@
+---
+title: "ADR-001 - Stack de autenticacao: Better Auth + better-sqlite3"
+description: "Decisao sobre framework de autenticacao e persistencia SQLite do app."
+---
+
 # ADR-001 — Stack de autenticação: Better Auth + better-sqlite3
 
 **Status:** Aceito

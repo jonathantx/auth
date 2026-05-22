@@ -1,4 +1,5 @@
 ---
+title: "Sistema de autenticação com SvelteKit"
 type: change
 kind: feature
 slug: auth-sveltekit

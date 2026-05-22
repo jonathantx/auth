@@ -1,11 +1,170 @@
 openapi: 3.1.0
 info:
-  title: Example API
+  title: Auth SvelteKit API
   version: 1.0.0
+  description: Browser-facing routes and Better Auth endpoint for the auth-sveltekit feature.
+servers:
+  - url: http://localhost:3000
+    description: Docker app
+  - url: http://localhost:5173
+    description: Vite dev server
+tags:
+  - name: Pages
+    description: SvelteKit pages.
+  - name: Auth Forms
+    description: SvelteKit form actions used by the browser UI.
+  - name: Better Auth
+    description: Endpoint mounted by better-auth through the SvelteKit hook.
 paths:
-  /health:
+  /:
     get:
-      summary: Health check
+      tags: [Pages]
+      summary: Public landing page
       responses:
-        '200':
-          description: OK
+        "200":
+          description: Landing page rendered.
+  /login:
+    get:
+      tags: [Pages]
+      summary: Login page
+      parameters:
+        - name: redirectTo
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Local path used after successful login.
+      responses:
+        "200":
+          description: Login form rendered.
+        "303":
+          description: Existing authenticated session redirected to dashboard.
+    post:
+      tags: [Auth Forms]
+      summary: Login form action
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                redirectTo:
+                  type: string
+                  description: Optional local redirect path.
+      responses:
+        "303":
+          description: Login succeeded and redirects to the target path.
+        "400":
+          description: Invalid credentials or invalid form data.
+  /signup:
+    get:
+      tags: [Pages]
+      summary: Signup page
+      parameters:
+        - name: redirectTo
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Local path used after successful signup.
+      responses:
+        "200":
+          description: Signup form rendered.
+        "303":
+          description: Existing authenticated session redirected to dashboard.
+    post:
+      tags: [Auth Forms]
+      summary: Signup form action
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+                redirectTo:
+                  type: string
+                  description: Optional local redirect path.
+      responses:
+        "303":
+          description: Account created and redirects to the target path.
+        "400":
+          description: Invalid form data or account could not be created.
+  /dashboard:
+    get:
+      tags: [Pages]
+      summary: Authenticated dashboard
+      responses:
+        "200":
+          description: Dashboard rendered with current user data.
+        "303":
+          description: Anonymous user redirected to login with redirectTo.
+    post:
+      tags: [Auth Forms]
+      summary: Dashboard form action
+      description: Handles the SvelteKit named logout action submitted as /dashboard?/logout.
+      parameters:
+        - name: /logout
+          in: query
+          required: false
+          schema:
+            type: string
+          description: SvelteKit named action marker for logout.
+      responses:
+        "303":
+          description: Session cleared and user redirected to login.
+  /api/auth/{path}:
+    get:
+      tags: [Better Auth]
+      summary: Better Auth endpoint
+      description: Catch-all endpoint mounted by better-auth. Concrete sub-routes are owned by Better Auth.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        "200":
+          description: Better Auth response.
+        "400":
+          description: Invalid Better Auth request.
+        "401":
+          description: Unauthorized.
+    post:
+      tags: [Better Auth]
+      summary: Better Auth endpoint
+      description: Catch-all endpoint mounted by better-auth. Concrete sub-routes are owned by Better Auth.
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+          style: simple
+      responses:
+        "200":
+          description: Better Auth response.
+        "400":
+          description: Invalid Better Auth request.
+        "401":
+          description: Unauthorized.

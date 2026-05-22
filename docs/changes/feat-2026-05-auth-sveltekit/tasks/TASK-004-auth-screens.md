@@ -1,4 +1,5 @@
 ---
+title: "TASK-004 — Telas: landing, login, signup, dashboard"
 type: task
 id: TASK-004
 slug: auth-sveltekit
