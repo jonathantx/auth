@@ -2,8 +2,8 @@ services:
 
   docs-fumadocs:
     build:
-      context: .
-      dockerfile: Dockerfile.fumadocs
+      context: ./docs-fumadocs
+      dockerfile: ../Dockerfile.fumadocs
     ports:
       - "8801:3000"
     volumes:
@@ -14,8 +14,8 @@ services:
 
   scalar:
     build:
-      context: .
-      dockerfile: Dockerfile.scalar
+      context: ./scalar
+      dockerfile: ../Dockerfile.scalar
     ports:
       - "8802:80"
     volumes:

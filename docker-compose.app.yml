@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_PATH: /data/auth.sqlite
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?defina BETTER_AUTH_SECRET no .env}
+      ORIGIN: ${BETTER_AUTH_URL:-http://localhost:3000}
+    volumes:
+      - auth_data:/data
+    restart: unless-stopped
+
+volumes:
+  auth_data:
