@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: parallel
 depends_on: [TASK-001]
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/lib/server/todos.ts
@@ -42,19 +42,19 @@ TASK-001 concluída — conexão `db.ts` disponível e tabela `todo` migrada.
 - NÃO aceitar `userId` vindo de input externo na assinatura pública (o caller passa `locals.user.id`).
 
 ## Critérios de aceite
-- [ ] Todas as funções do repo filtram por `userId`.
-- [ ] Mutações usam `WHERE id = ? AND userId = ?` e retornam `changes`.
-- [ ] Schemas validam título (trim/min/max) e rejeitam status/prioridade fora do enum.
-- [ ] `statusFilterSchema` transforma valor inválido em `undefined` (sem filtro), não lança.
-- [ ] `listByUser` sempre retorna array (nunca `undefined`).
+- [x] Todas as funções do repo filtram por `userId`.
+- [x] Mutações usam `WHERE id = ? AND userId = ?` e retornam `changes`.
+- [x] Schemas validam título (trim/min/max) e rejeitam status/prioridade fora do enum.
+- [x] `statusFilterSchema` transforma valor inválido em `undefined` (sem filtro), não lança (`.catch(undefined)`).
+- [x] `listByUser` sempre retorna array (nunca `undefined`).
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Testes passando em banco isolado (incluindo teste de isolamento: usuário A não acessa tarefa de B)
-- [ ] Sem TODO temporário
-- [ ] Segurança: isolamento por userId em 100% das queries
-- [ ] ADR referenciada: [ADR-004]
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive no fim da feature
+- [x] Critérios de aceite marcados
+- [x] Testes passando — validação SQL com 2 contas: isolamento (changes=0), CHECK rejeita enum, delete idempotente; svelte-check 0 erros
+- [x] Sem TODO temporário
+- [x] Segurança: isolamento por userId em 100% das queries
+- [x] ADR referenciada: [ADR-004]
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive no fim da feature
 
 [ADR-004]: ../../../adr/ADR-004-shared-db-connection.md
