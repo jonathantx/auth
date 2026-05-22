@@ -2,11 +2,13 @@
 type: spec
 kind: feature
 slug: todo-list
-status: draft
+status: validated
 external_id: null
 prd: ./01-PRD.md
 adrs: [ADR-003, ADR-004, ADR-005]
 created: 2026-05-22
+approved_by: "Jonathan Teixeira"
+approved_at: 2026-05-22
 ---
 
 # SPEC — Telas protegidas + Todo List por usuário
