@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: parallel
 depends_on: [TASK-001]
-status: in-review
+status: done
 estimated_complexity: medium
 files_touched:
   - src/lib/server/todos.ts
