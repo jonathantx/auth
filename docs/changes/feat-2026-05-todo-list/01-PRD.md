@@ -2,12 +2,12 @@
 type: prd
 kind: feature
 slug: todo-list
-status: draft
+status: approved
 external_id: null
 idea: ./00-idea.md
 created: 2026-05-22
-approved_by: null
-approved_at: null
+approved_by: "Jonathan Teixeira"
+approved_at: 2026-05-22
 ---
 
 # PRD — Telas protegidas + Todo List por usuário
