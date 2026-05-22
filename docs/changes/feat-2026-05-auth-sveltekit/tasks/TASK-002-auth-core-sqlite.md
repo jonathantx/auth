@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-001]
-status: in-review
+status: done
 estimated_complexity: medium
 files_touched:
   - src/lib/server/auth.ts
