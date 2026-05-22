@@ -2,11 +2,11 @@ import { betterAuth } from 'better-auth';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { env } from '$env/dynamic/private';
-import { db } from '$lib/server/db';
+import { getDb } from '$lib/server/db';
 
 function createAuth() {
 	return betterAuth({
-		database: db,
+		database: getDb(),
 		baseURL: env.BETTER_AUTH_URL ?? 'http://localhost:5173',
 		secret: env.BETTER_AUTH_SECRET,
 		emailAndPassword: {

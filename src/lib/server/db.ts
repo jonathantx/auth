@@ -1,23 +1,20 @@
 import Database from 'better-sqlite3';
 import { env } from '$env/dynamic/private';
 
-function createDb() {
-	const databasePath = env.DATABASE_PATH ?? './auth.sqlite';
-	const db = new Database(databasePath);
-	db.pragma('journal_mode = WAL');
-	db.pragma('busy_timeout = 5000');
-	db.pragma('foreign_keys = ON');
-	return db;
-}
-
 let instance: Database.Database | null = null;
 
-// Lazy singleton: a conexão só é criada no primeiro uso em runtime,
-// não no import — evita abrir o arquivo durante o build SSR.
-// Compartilhada entre o better-auth e as queries da aplicação (ADR-004).
-export const db: Database.Database = new Proxy({} as Database.Database, {
-	get(_target, prop, receiver) {
-		instance ??= createDb();
-		return Reflect.get(instance, prop, receiver);
+// Lazy: a conexão só é aberta no primeiro uso em runtime, não no import —
+// evita abrir o arquivo durante o build SSR. Retorna uma instância REAL de
+// better-sqlite3 (não um Proxy): o better-auth detecta o adapter pelo tipo
+// concreto da conexão, então um Proxy quebra a inicialização do adapter.
+// Conexão compartilhada entre better-auth e as queries da aplicação (ADR-004).
+export function getDb(): Database.Database {
+	if (!instance) {
+		const databasePath = env.DATABASE_PATH ?? './auth.sqlite';
+		instance = new Database(databasePath);
+		instance.pragma('journal_mode = WAL');
+		instance.pragma('busy_timeout = 5000');
+		instance.pragma('foreign_keys = ON');
 	}
-});
+	return instance;
+}
