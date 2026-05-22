@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-002, TASK-003, TASK-004]
-status: in-review
+status: done
 estimated_complexity: medium
 files_touched:
   - src/routes/(protected)/todos/+page.server.ts
