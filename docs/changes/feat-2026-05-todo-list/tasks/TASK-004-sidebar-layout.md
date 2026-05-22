@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: parallel
 depends_on: [TASK-001]
-status: ready
+status: in-review
 estimated_complexity: small
 files_touched:
   - src/routes/(protected)/+layout.svelte
@@ -34,15 +34,15 @@ TASK-001 concluída (foundation). O `(protected)/+layout.server.ts` já existe e
 - NÃO importar `src/lib/server/*` no layout.
 
 ## Critérios de aceite
-- [ ] Ao acessar qualquer rota protegida, o sidebar aparece à esquerda.
-- [ ] O item "Todo List" navega para `/todos` e marca estado ativo na rota correspondente.
-- [ ] O nome/email do usuário logado aparece no sidebar.
-- [ ] O dashboard atual continua acessível e renderiza dentro do shell.
+- [x] Ao acessar qualquer rota protegida, o sidebar aparece à esquerda (verificado: dashboard logado renderiza `data-slot="sidebar"`).
+- [x] O item "Todo List" navega para `/todos` e marca estado ativo via `aria-current` por `page.url.pathname`.
+- [x] O nome/email do usuário logado aparece no sidebar (verificado: "TodoTester" no rodapé).
+- [x] O dashboard atual continua acessível e renderiza dentro do shell (200, conteúdo presente).
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Layout validado pelo svelte-autofixer (sem erros de runes)
-- [ ] Sem TODO temporário
-- [ ] Segurança: nenhum import server-only no layout
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive no fim da feature
+- [x] Critérios de aceite marcados
+- [x] Layout validado pelo svelte-autofixer (sem issues) + svelte-check 0 erros
+- [x] Sem TODO temporário
+- [x] Segurança: nenhum import server-only no layout
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive no fim da feature
