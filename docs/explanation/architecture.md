@@ -9,12 +9,24 @@ Esta página explica como a autenticação está estruturada no app, introduzida
 
 ## Componentes
 
-- **`src/lib/server/auth.ts`** — instância `betterAuth({...})` com `better-sqlite3` (WAL + `busy_timeout`), email/senha (`minPasswordLength: 8`) e o plugin `sveltekitCookies`. Inicialização lazy (via Proxy) para não exigir o secret durante o `vite build`.
+- **`src/lib/server/db.ts`** — conexão `better-sqlite3` única e compartilhada (WAL, `busy_timeout`, `foreign_keys = ON`), criada lazy via `getDb()` no primeiro uso em runtime (não no build). É a conexão usada tanto pelo Better Auth quanto pelas queries da aplicação ([ADR-004](../adr/ADR-004-shared-db-connection.md)).
+- **`src/lib/server/auth.ts`** — instância `betterAuth({...})` consumindo a conexão de `db.ts`, com email/senha (`minPasswordLength: 8`) e o plugin `sveltekitCookies`. Inicialização lazy (via Proxy) para não exigir o secret durante o `vite build`. Nota: o Better Auth detecta o adapter pelo tipo concreto da conexão, por isso `db.ts` entrega uma instância real (não um Proxy).
 - **`src/hooks.server.ts`** — a cada request, lê a sessão (`auth.api.getSession`), popula `event.locals.session`/`event.locals.user`, e delega ao `svelteKitHandler` (que também monta `/api/auth/*`).
 - **`src/routes/(protected)/+layout.server.ts`** — guard server-side: sem sessão, redireciona para `/login` antes de renderizar (sem flash de conteúdo protegido).
 - **`src/lib/schemas/auth.ts`** — schemas Zod compartilhados client/server (validação dupla; o cliente é bypassável).
 - **`src/lib/server/redirect.ts`** — `safeRedirectTo()` valida que o `redirectTo` é um path interno (anti open-redirect).
 - **Persistência** — tabelas padrão do Better Auth (`user`, `session`, `account`, `verification`) num arquivo SQLite. Em Docker, o arquivo vive num named volume.
+
+## Funcionalidades de produto
+
+A primeira funcionalidade sobre a base de auth é a **Todo List** (feature [todo-list](../changes/feat-2026-05-todo-list/README.md)), que estabelece o padrão para módulos de domínio futuros:
+
+- **`src/routes/(protected)/+layout.svelte`** — sidebar de navegação persistente da área logada; estrutura preparada para receber novos módulos.
+- **`src/lib/server/todos.ts`** — repositório com prepared statements; toda query filtra por `userId` (vindo de `locals.user.id`, nunca de input) — o ponto único de isolamento por usuário.
+- **`src/lib/schemas/todo.ts`** — schemas Zod (validação server-side) e tipos compartilhados com a UI.
+- **Tabela `todo`** — tabela de domínio custom, fora do schema gerenciado pelo Better Auth. Migrada por SQL idempotente em `scripts/migrate-todos.ts` ([ADR-003](../adr/ADR-003-custom-table-migration.md)), com FK `userId → user.id ON DELETE CASCADE` ([ADR-005](../adr/ADR-005-todo-cascade-delete.md)) — apaga as tarefas junto com a conta (LGPD).
+
+Padrão para tabelas/módulos de domínio: schema custom via `migrate-*.ts` encadeado no `migrate` → repositório server-only com isolamento por `userId` → rota em `(protected)` com form actions validadas por Zod.
 
 ## Fluxo de autenticação
 

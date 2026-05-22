@@ -17,11 +17,12 @@ Mapa das rotas do app SvelteKit, introduzidas pela feature [auth-sveltekit](../c
 
 ## Protegidas
 
-Agrupadas em `(protected)`, com guard server-side em `(protected)/+layout.server.ts`: sem sessão válida, redireciona `303` para `/login?redirectTo=<path>`.
+Agrupadas em `(protected)`, com guard server-side em `(protected)/+layout.server.ts`: sem sessão válida, redireciona `303` para `/login?redirectTo=<path>`. Todas compartilham o `(protected)/+layout.svelte`, que renderiza um sidebar de navegação persistente (Dashboard, Todo List).
 
 | Rota | Tipo | Descrição |
 |---|---|---|
 | `/dashboard` | página + form action | Exibe nome/email do usuário autenticado. A action `?/logout` chama `signOut` e limpa o cookie de sessão no servidor. |
+| `/todos` | página + form actions | Lista de tarefas do usuário logado, com filtro por status via querystring (`?status=pendente\|em_progresso\|realizado`). Actions: `?/create`, `?/update`, `?/updateStatus`, `?/delete` — todas validam com Zod e filtram pelo usuário da sessão (isolamento por usuário). Introduzida pela feature [todo-list](../changes/feat-2026-05-todo-list/README.md). |
 
 ## Endpoint do Better Auth
 

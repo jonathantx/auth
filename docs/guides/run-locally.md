@@ -32,6 +32,7 @@ Como subir o app SvelteKit em desenvolvimento e exercitar o fluxo de autenticaç
    ```bash
    npm run migrate
    ```
+   Cria as tabelas do Better Auth e a tabela `todo`.
 
 4. **Suba o dev server:**
    ```bash
@@ -44,8 +45,9 @@ Como subir o app SvelteKit em desenvolvimento e exercitar o fluxo de autenticaç
 1. Em `/signup`, crie uma conta (nome, email, senha de ao menos 8 caracteres).
 2. Você é redirecionado para `/dashboard`, que mostra seu nome/email.
 3. Recarregue a página — a sessão persiste, você continua autenticado.
-4. Clique em logout: a sessão é encerrada e você volta para `/login`.
-5. Tente acessar `/dashboard` deslogado — você é redirecionado para `/login`.
+4. No sidebar, abra **Todo List** (`/todos`): crie tarefas (título + prioridade), mude o status, edite, exclua e filtre pelas abas (Todas / Pendente / Em progresso / Realizado). Suas tarefas são privadas — outra conta não as vê.
+5. Clique em logout: a sessão é encerrada e você volta para `/login`.
+6. Tente acessar `/dashboard` deslogado — você é redirecionado para `/login`.
 
 ## Observações
 - Use `localhost` (não `--host` nem IP custom): cookies de sessão podem não ser entregues com host customizado em dev.

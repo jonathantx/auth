@@ -23,4 +23,4 @@ Referência das variáveis de ambiente e scripts npm, introduzidas pela feature 
 | `build` | `vite build` | Build de produção (adapter-node gera `build/`). |
 | `preview` / `start` | `node build` | Roda o build de produção como servidor Node. |
 | `check` | `svelte-kit sync && svelte-check` | Type-check do projeto. |
-| `migrate` | `node --experimental-strip-types scripts/migrate.ts` | Migração idempotente do schema do Better Auth (cria `user`, `session`, `account`, `verification`). Rodar uma vez antes do primeiro signup em dev; no Docker roda automaticamente no start. |
+| `migrate` | `… migrate.ts && … migrate-todos.ts` | Migração idempotente do schema. Primeiro o Better Auth (cria `user`, `session`, `account`, `verification`), depois a tabela custom `todo` (`scripts/migrate-todos.ts`). Rodar uma vez antes do primeiro uso em dev; no Docker roda automaticamente no start. |
