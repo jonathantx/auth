@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-002]
-status: in-review
+status: done
 estimated_complexity: small
 files_touched:
   - src/hooks.server.ts
