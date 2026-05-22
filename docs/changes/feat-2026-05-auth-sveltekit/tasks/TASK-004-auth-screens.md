@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-003]
-status: in-review
+status: done
 estimated_complexity: medium
 files_touched:
   - src/routes/+page.svelte
