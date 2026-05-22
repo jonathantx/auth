@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-001]
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/lib/server/auth.ts
@@ -39,17 +39,20 @@ TASK-001 concluída (app SvelteKit + npm run prontos).
 - NÃO ativar verificação de email, reset de senha, MFA ou rate limit (fora de escopo).
 
 ## Critérios de aceite
-- [ ] `npm run migrate` cria as tabelas num SQLite vazio e é idempotente (rodar 2x não falha).
-- [ ] `auth.api.getSession`, `signUpEmail`, `signInEmail`, `signOut` disponíveis pela instância.
-- [ ] Schemas Zod validam email malformado e senha < 8.
-- [ ] WAL e busy_timeout aplicados (verificável via PRAGMA).
-- [ ] Segredo e caminho do banco lidos de env, nunca hardcoded.
+- [x] `npm run migrate` cria as tabelas num SQLite vazio e é idempotente (2ª execução: "nada a fazer").
+- [x] `auth` exporta a instância Better Auth (api getSession/signUpEmail/signInEmail/signOut disponíveis).
+- [x] Schemas Zod validam email malformado e senha < 8.
+- [x] WAL e busy_timeout aplicados (PRAGMA journal_mode=wal confirmado).
+- [x] Segredo e caminho do banco lidos de env, nunca hardcoded.
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Migração testada em banco isolado (arquivo temporário)
-- [ ] Sem TODO temporário
-- [ ] Segurança: hash via Better Auth (sem cripto caseira); segredo em env; sem log de credenciais
-- [ ] ADR referenciada: ADR-001
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive
+- [x] Critérios de aceite marcados
+- [x] Migração testada em banco isolado (.tmp-migrate-test.sqlite, removido após teste) — tabelas account/session/user/verification
+- [x] Sem TODO temporário
+- [x] Segurança: hash via Better Auth (sem cripto caseira); segredo em env; sem log de credenciais
+- [x] ADR referenciada: ADR-001
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive
+
+## Nota de implementação
+`scripts/migrate.ts` reconstrói a config mínima a partir de `process.env` (sem o plugin `sveltekitCookies`, que depende de `$app/server`), para rodar como Node puro no entrypoint do Docker e em CI, fora do bundler do Vite. Usa `getMigrations`/`runMigrations` (Kysely interno) — idempotente.
