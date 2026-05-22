@@ -2,7 +2,9 @@
 type: spec
 kind: feature
 slug: auth-sveltekit
-status: draft
+status: validated
+approved_by: "Jonathan Teixeira"
+approved_at: 2026-05-21
 external_id: null
 prd: ./01-PRD.md
 adrs: [ADR-001, ADR-002]

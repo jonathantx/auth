@@ -1,0 +1,68 @@
+---
+type: task
+id: TASK-001
+slug: auth-sveltekit
+spec: ../02-SPEC.md
+parallelism: sequential
+depends_on: []
+status: ready
+estimated_complexity: medium
+files_touched:
+  - package.json
+  - pnpm-lock.yaml
+  - svelte.config.js
+  - vite.config.ts
+  - tsconfig.json
+  - .env.example
+  - .gitignore
+  - .dockerignore
+  - components.json
+  - src/app.html
+  - src/app.css
+  - src/app.d.ts
+  - src/routes/+layout.svelte
+  - src/lib/components/ui/**
+shared_resources:
+  - package.json
+  - configs globais (.gitignore, .env.example, tsconfig)
+---
+
+# TASK-001 — Scaffold SvelteKit + Tailwind + shadcn-svelte
+
+## Objetivo
+Criar a base do app SvelteKit (Svelte 5) com `adapter-node`, TypeScript, Tailwind e shadcn-svelte instalado. Serve de fundação para todas as demais tasks (objetivos 7 do PRD: UI com shadcn).
+
+## Pré-condição
+Nenhuma. É a primeira task; o repositório só tem docs/infra hoje.
+
+## Escopo (o que fazer)
+- Inicializar app SvelteKit (Svelte 5) com `@sveltejs/adapter-node`, pnpm, TypeScript estrito.
+- Configurar Tailwind e rodar `shadcn-svelte init` (gerar `components.json`).
+- Adicionar os componentes shadcn necessários: `button`, `input`, `label`, `card`, `alert` (e `sonner` se optar por toast).
+- `src/app.css` com diretivas Tailwind; `src/app.html` base; `src/routes/+layout.svelte` como shell.
+- Criar `src/app.d.ts` com `App.Locals` vazio/placeholder (será preenchido na TASK-003).
+- `.env.example` com `BETTER_AUTH_SECRET=` e `DATABASE_PATH=./auth.sqlite` (sem valores reais).
+- `.gitignore` (node_modules, `.env`, `*.sqlite`, `build/`, `.svelte-kit/`) e `.dockerignore` (node_modules, `.env`, `*.sqlite`).
+- Travar versões no `pnpm-lock.yaml`.
+
+## Restrições
+- NÃO instanciar Better Auth nem tocar SQLite — isso é TASK-002.
+- NÃO criar `hooks.server.ts` nem o guard — isso é TASK-003.
+- NÃO criar as telas de login/signup/dashboard — isso é TASK-004.
+- NÃO criar Dockerfile/compose — isso é TASK-005.
+
+## Critérios de aceite
+- [ ] `pnpm dev` sobe o app sem erro e serve `/` (layout base).
+- [ ] `pnpm build` (adapter-node) conclui sem erro.
+- [ ] `shadcn-svelte` configurado; componentes listados disponíveis em `src/lib/components/ui/`.
+- [ ] Tailwind aplicando estilos.
+- [ ] `.env.example` presente sem segredos reais; `.env` e `*.sqlite` no `.gitignore`.
+
+## DoD
+- [ ] Critérios de aceite marcados
+- [ ] `pnpm build` e `pnpm check` (svelte-check) passando
+- [ ] Sem TODO temporário
+- [ ] Segurança: nenhum segredo commitado; `.env` ignorado
+- [ ] ADR referenciada: stack do ADR-001 (Node 22 LTS, pnpm)
+- [ ] files_touched bate com o diff
+- [ ] Doc: deferida para /archive

@@ -13,14 +13,24 @@ delivered_at: null
 > Cadastro, login, logout, proteção de rota e dashboard autenticada, com sessão persistente e dados em SQLite via Docker.
 
 ## Estado atual
-📐 SPEC gerada (2026-05-21), pronta para decomposição em tasks (após validar)
+🔨 5 tasks geradas (2026-05-21), prontas para implementação
 
 ## Sumário dos arquivos
 - [00-idea.md](./00-idea.md) — ideia original
 - [01-PRD.md](./01-PRD.md) — requisitos de produto (approved)
-- [02-SPEC.md](./02-SPEC.md) — especificação técnica (draft)
+- [02-SPEC.md](./02-SPEC.md) — especificação técnica (validated)
+- [03-PLAN-EXEC.md](./03-PLAN-EXEC.md) — plano de execução em lotes (DAG)
 - [ADR-001](../../adr/ADR-001-auth-stack-better-auth-sqlite.md) — Better Auth + better-sqlite3
 - [ADR-002](../../adr/ADR-002-sqlite-docker-volume.md) — topologia Docker do SQLite
+- `tasks/` — 5 tasks de implementação:
+  - TASK-001 (sequential) — scaffold SvelteKit + Tailwind + shadcn
+  - TASK-002 (sequential, ←001) — Better Auth + SQLite + migração
+  - TASK-003 (sequential, ←002) — hooks de sessão + guard
+  - TASK-004 (sequential, ←003) — telas login/signup/dashboard
+  - TASK-005 (parallel, ←002) — Docker + volume (paralela à 003)
+
+## Plano de execução previsto
+4 lotes; caminho crítico 001→002→003→004; Lote 3 roda TASK-003 e TASK-005 em paralelo. Ver `03-PLAN-EXEC.md`.
 
 ## Decisões-chave
 - SvelteKit (Svelte 5) + adapter-node, pnpm, Node 22 LTS.
