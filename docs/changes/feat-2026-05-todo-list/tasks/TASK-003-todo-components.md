@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: parallel
 depends_on: [TASK-002]
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/lib/components/todos/TodoItem.svelte
@@ -40,16 +40,16 @@ TASK-002 concluída — tipos/enums (`TodoStatus`, `TodoPriority`, `Todo`) dispo
 - Componentes recebem dados via props; nenhuma lógica de persistência aqui.
 
 ## Critérios de aceite
-- [ ] Badges renderizam label PT-BR e cor por status/prioridade.
-- [ ] `TodoForm` desabilita o submit durante envio.
-- [ ] `TodoItem` exibe título, status, prioridade e expõe ações (status/editar/excluir) via callbacks/forms.
-- [ ] `StatusFilter` reflete o filtro ativo e permite trocar entre as 4 opções.
-- [ ] Estilo coerente com `ui/button` (tokens primary/muted/destructive, `cn`, `tv`).
+- [x] Badges renderizam label PT-BR e cor por status/prioridade (StatusBadge/PriorityBadge mapeiam enum → label+variante).
+- [x] `TodoForm` desabilita o submit durante envio (`submitting` $state).
+- [x] `TodoItem` exibe título, status, prioridade e expõe ações (status/editar/excluir) via forms com `use:enhance` encadeável.
+- [x] `StatusFilter` reflete o filtro ativo (`aria-current`) e permite trocar entre as 4 opções (links querystring).
+- [x] Estilo coerente com `ui/button` (tokens, `cn`, `tv`).
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Componentes validados pelo svelte-autofixer (sem erros de runes)
-- [ ] Sem TODO temporário
-- [ ] Segurança: nenhum import de server-only em componentes
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive no fim da feature
+- [x] Critérios de aceite marcados
+- [x] Componentes validados pelo svelte-autofixer (sem issues) + svelte-check 0 erros
+- [x] Sem TODO temporário
+- [x] Segurança: nenhum import de server-only em componentes
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive no fim da feature
