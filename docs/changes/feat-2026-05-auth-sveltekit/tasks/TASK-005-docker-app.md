@@ -19,10 +19,10 @@ shared_resources: []
 Empacotar o app em Docker com SQLite persistente em named volume e build nativo correto do `better-sqlite3`. Materializa ADR-002. Serve ao objetivo 6 do PRD (persistência sobrevive a reinícios).
 
 ## Pré-condição
-TASK-002 concluída (existe app com instância de auth e script de migração `pnpm migrate` para o entrypoint chamar). Pode rodar em paralelo à TASK-003.
+TASK-002 concluída (existe app com instância de auth e script de migração `npm run migrate` para o entrypoint chamar). Pode rodar em paralelo à TASK-003.
 
 ## Escopo (o que fazer)
-- `Dockerfile.app`: base Node 22 LTS; instalar toolchain de build (python3/build-base) para compilar `better-sqlite3`; `pnpm install` + build dentro da imagem (sem bind-mount de `node_modules`); `pnpm build` (adapter-node). Entrypoint roda `pnpm migrate` (idempotente) antes de iniciar o servidor Node.
+- `Dockerfile.app`: base Node 22 LTS; instalar toolchain de build (python3/build-base) para compilar `better-sqlite3`; `npm install` + build dentro da imagem (sem bind-mount de `node_modules`); `npm run build` (adapter-node). Entrypoint roda `npm run migrate` (idempotente) antes de iniciar o servidor Node.
 - `docker-compose.app.yml`: serviço `app` separado do `docker-compose.sdd.yml`; named volume montado no diretório de dados (ex.: `/data`), com `DATABASE_PATH=/data/auth.sqlite`; expõe a porta do app; passa `BETTER_AUTH_SECRET` via env.
 
 ## Restrições

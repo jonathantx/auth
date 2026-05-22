@@ -15,7 +15,7 @@ created: 2026-05-21
 
 ## Decisões de stack
 - **App:** SvelteKit (Svelte 5) com `@sveltejs/adapter-node` (necessário para rodar como servidor Node em Docker e ter `hooks.server.ts` ativo). TypeScript.
-- **Package manager:** pnpm. **Runtime:** Node 22 LTS (evita a quebra de build do `better-sqlite3` em majors muito novos — ver ADR-001).
+- **Package manager:** npm. **Runtime:** Node 22 LTS no Docker (evita a quebra de build do `better-sqlite3` em majors muito novos — ver ADR-001). Dev local pode usar o Node instalado.
 - **Auth:** Better Auth (`better-auth`), email/senha, sessão por cookie. Integração via `svelteKitHandler` + plugin `sveltekitCookies`. Ver **ADR-001**.
 - **Persistência:** `better-sqlite3` direto (`new Database(path)`), sem ORM. Schema gerado pela CLI do Better Auth. Ver **ADR-001**.
 - **UI:** shadcn-svelte (CLI `init`/`add`) + Tailwind. Componentes usados: `button`, `input`, `label`, `card`, `alert` (ou `sonner` para toast de erro).
@@ -97,7 +97,7 @@ Sem impacto relevante. App de um usuário, SQLite local; latência dominada por 
 
 ## Arquivos a criar/modificar
 **Criar (app — scaffold + auth):**
-- `package.json`, `pnpm-lock.yaml`, `svelte.config.js`, `vite.config.ts`, `tsconfig.json`, `.env.example`, `.gitignore`, `.dockerignore`
+- `package.json`, `package-lock.json`, `svelte.config.js`, `vite.config.ts`, `tsconfig.json`, `.env.example`, `.gitignore`, `.dockerignore`
 - `src/app.html`, `src/app.css`, `src/app.d.ts`
 - `src/hooks.server.ts`
 - `src/lib/server/auth.ts`

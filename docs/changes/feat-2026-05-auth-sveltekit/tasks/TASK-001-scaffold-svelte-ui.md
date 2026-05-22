@@ -9,7 +9,7 @@ status: ready
 estimated_complexity: medium
 files_touched:
   - package.json
-  - pnpm-lock.yaml
+  - package-lock.json
   - svelte.config.js
   - vite.config.ts
   - tsconfig.json
@@ -36,14 +36,14 @@ Criar a base do app SvelteKit (Svelte 5) com `adapter-node`, TypeScript, Tailwin
 Nenhuma. É a primeira task; o repositório só tem docs/infra hoje.
 
 ## Escopo (o que fazer)
-- Inicializar app SvelteKit (Svelte 5) com `@sveltejs/adapter-node`, pnpm, TypeScript estrito.
+- Inicializar app SvelteKit (Svelte 5) com `@sveltejs/adapter-node`, npm, TypeScript estrito.
 - Configurar Tailwind e rodar `shadcn-svelte init` (gerar `components.json`).
 - Adicionar os componentes shadcn necessários: `button`, `input`, `label`, `card`, `alert` (e `sonner` se optar por toast).
 - `src/app.css` com diretivas Tailwind; `src/app.html` base; `src/routes/+layout.svelte` como shell.
 - Criar `src/app.d.ts` com `App.Locals` vazio/placeholder (será preenchido na TASK-003).
 - `.env.example` com `BETTER_AUTH_SECRET=` e `DATABASE_PATH=./auth.sqlite` (sem valores reais).
 - `.gitignore` (node_modules, `.env`, `*.sqlite`, `build/`, `.svelte-kit/`) e `.dockerignore` (node_modules, `.env`, `*.sqlite`).
-- Travar versões no `pnpm-lock.yaml`.
+- Travar versões no `package-lock.json`.
 
 ## Restrições
 - NÃO instanciar Better Auth nem tocar SQLite — isso é TASK-002.
@@ -52,17 +52,17 @@ Nenhuma. É a primeira task; o repositório só tem docs/infra hoje.
 - NÃO criar Dockerfile/compose — isso é TASK-005.
 
 ## Critérios de aceite
-- [ ] `pnpm dev` sobe o app sem erro e serve `/` (layout base).
-- [ ] `pnpm build` (adapter-node) conclui sem erro.
+- [ ] `npm run dev` sobe o app sem erro e serve `/` (layout base).
+- [ ] `npm run build` (adapter-node) conclui sem erro.
 - [ ] `shadcn-svelte` configurado; componentes listados disponíveis em `src/lib/components/ui/`.
 - [ ] Tailwind aplicando estilos.
 - [ ] `.env.example` presente sem segredos reais; `.env` e `*.sqlite` no `.gitignore`.
 
 ## DoD
 - [ ] Critérios de aceite marcados
-- [ ] `pnpm build` e `pnpm check` (svelte-check) passando
+- [ ] `npm run build` e `npm run check` (svelte-check) passando
 - [ ] Sem TODO temporário
 - [ ] Segurança: nenhum segredo commitado; `.env` ignorado
-- [ ] ADR referenciada: stack do ADR-001 (Node 22 LTS, pnpm)
+- [ ] ADR referenciada: stack do ADR-001 (Node 22 LTS, npm)
 - [ ] files_touched bate com o diff
 - [ ] Doc: deferida para /archive

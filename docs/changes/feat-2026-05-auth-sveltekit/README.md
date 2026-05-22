@@ -33,7 +33,7 @@ delivered_at: null
 4 lotes; caminho crítico 001→002→003→004; Lote 3 roda TASK-003 e TASK-005 em paralelo. Ver `03-PLAN-EXEC.md`.
 
 ## Decisões-chave
-- SvelteKit (Svelte 5) + adapter-node, pnpm, Node 22 LTS.
+- SvelteKit (Svelte 5) + adapter-node, npm, Node 22 LTS (no Docker).
 - Better Auth (email/senha) com `better-sqlite3` direto, schema via CLI.
 - Guard server-side em `(protected)/+layout.server.ts`; sessão lida no `hooks.server.ts`.
 - SQLite em named volume Docker via `docker-compose.app.yml` separado.

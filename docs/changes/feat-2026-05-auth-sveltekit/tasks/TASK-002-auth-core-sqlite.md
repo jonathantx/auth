@@ -24,13 +24,13 @@ shared_resources:
 Configurar o núcleo de autenticação: instância Better Auth com `better-sqlite3`, client reativo, schemas Zod compartilhados e a migração idempotente do schema. Materializa ADR-001. Serve aos objetivos 1, 2, 6 do PRD (cadastro, login persistente, persistência em SQLite).
 
 ## Pré-condição
-TASK-001 concluída (app SvelteKit + pnpm prontos).
+TASK-001 concluída (app SvelteKit + npm run prontos).
 
 ## Escopo (o que fazer)
 - `src/lib/server/auth.ts`: `betterAuth({...})` com `database: new Database(env.DATABASE_PATH)`, `emailAndPassword: { enabled: true, minPasswordLength: 8 }`, `baseURL`, `secret` de env, `plugins: [sveltekitCookies(getRequestEvent)]` (último do array). Aplicar `PRAGMA journal_mode=WAL` e `PRAGMA busy_timeout=5000` na conexão.
 - `src/lib/auth-client.ts`: `createAuthClient()` de `better-auth/svelte`.
 - `src/lib/schemas/auth.ts`: `signUpSchema` (name, email, password ≥ 8) e `signInSchema` (Zod), reusáveis client/server.
-- `scripts/migrate.ts` (ou script equivalente no `package.json`): roda a CLI de migração do Better Auth de forma idempotente sobre o SQLite, criando `user`/`session`/`account`/`verification`. Adicionar script `pnpm migrate` no `package.json`.
+- `scripts/migrate.ts` (ou script equivalente no `package.json`): roda a CLI de migração do Better Auth de forma idempotente sobre o SQLite, criando `user`/`session`/`account`/`verification`. Adicionar script `npm run migrate` no `package.json`.
 
 ## Restrições
 - NÃO criar `hooks.server.ts` nem o guard — isso é TASK-003.
@@ -39,7 +39,7 @@ TASK-001 concluída (app SvelteKit + pnpm prontos).
 - NÃO ativar verificação de email, reset de senha, MFA ou rate limit (fora de escopo).
 
 ## Critérios de aceite
-- [ ] `pnpm migrate` cria as tabelas num SQLite vazio e é idempotente (rodar 2x não falha).
+- [ ] `npm run migrate` cria as tabelas num SQLite vazio e é idempotente (rodar 2x não falha).
 - [ ] `auth.api.getSession`, `signUpEmail`, `signInEmail`, `signOut` disponíveis pela instância.
 - [ ] Schemas Zod validam email malformado e senha < 8.
 - [ ] WAL e busy_timeout aplicados (verificável via PRAGMA).
