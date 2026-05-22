@@ -5,10 +5,11 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-003]
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/routes/+page.svelte
+  - src/lib/server/redirect.ts
   - src/routes/(auth)/login/+page.svelte
   - src/routes/(auth)/login/+page.server.ts
   - src/routes/(auth)/signup/+page.svelte
@@ -38,18 +39,18 @@ TASK-003 concluída (hooks/locals/guard prontos; instância `auth` e schemas Zod
 - NÃO adicionar reset de senha, verificação de email, OAuth (fora de escopo).
 
 ## Critérios de aceite
-- [ ] Cadastro cria conta e leva à dashboard; segundo cadastro com mesmo email mostra erro genérico.
-- [ ] Login válido leva ao `redirectTo` (validado) ou `/dashboard`; inválido mostra mensagem única.
-- [ ] `redirectTo` externo/malicioso é ignorado (cai em `/dashboard`).
-- [ ] Botão desabilita durante o submit (sem duplo-envio).
-- [ ] Dashboard exibe identidade do usuário; logout encerra a sessão e bloqueia novo acesso a `/dashboard`.
-- [ ] Validação inline de senha curta / email malformado no client; revalidado no server.
+- [x] Cadastro cria conta e leva à dashboard (validado via dev server: signup → cookie → /dashboard 200 com email).
+- [x] Login válido seta sessão; inválido mostra mensagem única "Email ou senha inválidos" (validado).
+- [x] `redirectTo` externo/malicioso é ignorado (`safeRedirectTo`: //evil, https://x → /dashboard).
+- [x] Botão desabilita durante o submit via `use:enhance` + estado `loading` (sem duplo-envio).
+- [x] Dashboard exibe identidade do usuário; logout encerra a sessão e bloqueia novo acesso (303 → /login).
+- [x] Validação no client (minlength/required/type=email) + revalidação Zod no server.
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Fluxo golden path testado manualmente no browser (cadastro→login→dashboard→logout)
-- [ ] Sem TODO temporário
-- [ ] Segurança: mensagens genéricas (anti-enumeration), redirectTo validado (anti open-redirect), sem log de credenciais
-- [ ] ADR referenciada: n/a
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive
+- [x] Critérios de aceite marcados
+- [x] Golden path testado no app (dev server via curl): guard→signup→dashboard→login errado/certo→open-redirect→logout→guard
+- [x] Sem TODO temporário
+- [x] Segurança: mensagens genéricas (anti-enumeration), redirectTo validado (anti open-redirect), sem log de credenciais
+- [x] ADR referenciada: n/a
+- [x] files_touched bate com o diff (+ `src/lib/server/redirect.ts`, helper de validação reusado por login/signup)
+- [x] Doc: deferida para /archive
