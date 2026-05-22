@@ -13,7 +13,7 @@ delivered_at: null
 > Cadastro, login, logout, proteção de rota e dashboard autenticada, com sessão persistente e dados em SQLite via Docker.
 
 ## Estado atual
-🔨 5 tasks geradas (2026-05-21), prontas para implementação
+✅ 5/5 tasks implementadas (2026-05-21) em `feat/auth-sveltekit`. Golden path validado (signup→login→dashboard→logout, guard, open-redirect) e persistência Docker confirmada. Pronta para `/archive`.
 
 ## Sumário dos arquivos
 - [00-idea.md](./00-idea.md) — ideia original
