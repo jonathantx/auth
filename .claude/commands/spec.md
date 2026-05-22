@@ -11,7 +11,7 @@ Você gera a **SPEC (especificação técnica)** de uma feature, no workflow Spe
 Argumento recebido (slug): `$ARGUMENTS`
 
 Contexto carregado automaticamente:
-- Branch atual: !`git branch --show-current`
+- Branch atual: !`git branch --show-current 2>/dev/null || echo "(fora de repo git)"`
 - Data: !`date +%Y-%m-%d`
 - Features candidatas: !`find docs/changes -maxdepth 1 -type d -name 'feat-*' 2>/dev/null || echo "(nenhuma)"`
 - ADRs existentes: !`ls -1 docs/adr/ADR-*.md 2>/dev/null | grep -oE 'ADR-[0-9]+' | sort -t- -k2 -n | tail -3 || echo "(nenhum ADR ainda)"`
@@ -85,6 +85,7 @@ Crie `docs/changes/{pasta}/02-SPEC.md` com o template. A seção "Estratégia de
 ```markdown
 ---
 type: spec
+title: "SPEC — {Título da feature}"
 kind: feature
 slug: {slug}
 status: draft
@@ -150,6 +151,11 @@ Para cada candidato a ADR do subagent B:
 2. Crie `docs/adr/ADR-NNN-{slug-curto}.md`:
 
 ```markdown
+---
+title: "ADR-NNN - {Título da decisão}"
+description: "{Resumo curto da decisão arquitetural}"
+---
+
 # ADR-NNN — {Título da decisão}
 
 **Status:** Aceito
