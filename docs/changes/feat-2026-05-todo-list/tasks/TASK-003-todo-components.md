@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: parallel
 depends_on: [TASK-002]
-status: in-review
+status: done
 estimated_complexity: medium
 files_touched:
   - src/lib/components/todos/TodoItem.svelte
