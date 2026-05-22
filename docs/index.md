@@ -20,3 +20,9 @@ idea -> PRD -> SPEC -> tasks -> implementation -> archive
 - `docs/changes/` — active and delivered changes.
 - `docs/adr/` — architectural decisions.
 
+## App
+
+- [Arquitetura](./explanation/architecture.md) — como a autenticação está estruturada.
+- Guides: [Rodar localmente](./guides/run-locally.md) · [Rodar via Docker](./guides/run-with-docker.md)
+- Reference: [Rotas](./reference/routes.md) · [Configuração](./reference/configuration.md)
+

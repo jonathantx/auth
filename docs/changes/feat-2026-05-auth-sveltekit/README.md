@@ -2,41 +2,63 @@
 type: change
 kind: feature
 slug: auth-sveltekit
-status: draft
+status: delivered
 external_id: null
 created: 2026-05-21
-delivered_at: null
+delivered_at: 2026-05-22
 ---
 
 # Sistema de autenticação com SvelteKit
 
 > Cadastro, login, logout, proteção de rota e dashboard autenticada, com sessão persistente e dados em SQLite via Docker.
 
-## Estado atual
-✅ 5/5 tasks implementadas (2026-05-21) em `feat/auth-sveltekit`. Golden path validado (signup→login→dashboard→logout, guard, open-redirect) e persistência Docker confirmada. Pronta para `/archive`.
+## Estado
+✅ Entregue em 2026-05-22 · branch `feat/auth-sveltekit`
 
-## Sumário dos arquivos
-- [00-idea.md](./00-idea.md) — ideia original
-- [01-PRD.md](./01-PRD.md) — requisitos de produto (approved)
-- [02-SPEC.md](./02-SPEC.md) — especificação técnica (validated)
-- [03-PLAN-EXEC.md](./03-PLAN-EXEC.md) — plano de execução em lotes (DAG)
-- [ADR-001](../../adr/ADR-001-auth-stack-better-auth-sqlite.md) — Better Auth + better-sqlite3
-- [ADR-002](../../adr/ADR-002-sqlite-docker-volume.md) — topologia Docker do SQLite
-- `tasks/` — 5 tasks de implementação:
-  - TASK-001 (sequential) — scaffold SvelteKit + Tailwind + shadcn
-  - TASK-002 (sequential, ←001) — Better Auth + SQLite + migração
-  - TASK-003 (sequential, ←002) — hooks de sessão + guard
-  - TASK-004 (sequential, ←003) — telas login/signup/dashboard
-  - TASK-005 (parallel, ←002) — Docker + volume (paralela à 003)
+## Sumário
+Primeira aplicação executável do projeto: um app SvelteKit (Svelte 5) com autenticação completa por email/senha via Better Auth. O usuário se cadastra, faz login com sessão persistente por cookie, acessa uma dashboard protegida e faz logout. As rotas protegidas têm guard server-side (sem flash de conteúdo). A persistência roda em SQLite via `better-sqlite3`, com os dados sobrevivendo a reinícios do container graças a um named volume Docker. A UI usa shadcn-svelte + Tailwind, com validação Zod compartilhada client/server.
 
-## Plano de execução previsto
-4 lotes; caminho crítico 001→002→003→004; Lote 3 roda TASK-003 e TASK-005 em paralelo. Ver `03-PLAN-EXEC.md`.
+## Artefatos
+- 📋 [PRD](./01-PRD.md) — aprovado em 2026-05-21
+- 📐 [SPEC](./02-SPEC.md) — validada em 2026-05-21
+- 🗺️ [Plano de execução](./03-PLAN-EXEC.md) — DAG em 4 lotes
+- 🏛️ ADRs:
+  - [ADR-001](../../adr/ADR-001-auth-stack-better-auth-sqlite.md) — stack de auth (Better Auth + better-sqlite3)
+  - [ADR-002](../../adr/ADR-002-sqlite-docker-volume.md) — topologia Docker do SQLite
 
-## Decisões-chave
-- SvelteKit (Svelte 5) + adapter-node, npm, Node 22 LTS (no Docker).
-- Better Auth (email/senha) com `better-sqlite3` direto, schema via CLI.
-- Guard server-side em `(protected)/+layout.server.ts`; sessão lida no `hooks.server.ts`.
-- SQLite em named volume Docker via `docker-compose.app.yml` separado.
+## Tasks executadas
+| Task | Complexidade | Status |
+|---|---|---|
+| [TASK-001 — scaffold SvelteKit + Tailwind + shadcn](./tasks/TASK-001-scaffold-svelte-ui.md) | sequential | ✅ |
+| [TASK-002 — Better Auth + SQLite + migração](./tasks/TASK-002-auth-core-sqlite.md) | sequential (←001) | ✅ |
+| [TASK-003 — hooks de sessão + guard](./tasks/TASK-003-hooks-session-guard.md) | sequential (←002) | ✅ |
+| [TASK-004 — telas login/signup/dashboard](./tasks/TASK-004-auth-screens.md) | sequential (←003) | ✅ |
+| [TASK-005 — Docker + volume persistente](./tasks/TASK-005-docker-app.md) | parallel (←002) | ✅ |
 
-## Branch
-feat/auth-sveltekit
+## Mudanças de stack
+Greenfield — toda a stack do app foi introduzida nesta change:
+- **App:** SvelteKit (Svelte 5) + `@sveltejs/adapter-node`, TypeScript, Vite 6, npm, Node 22 LTS.
+- **Auth:** `better-auth` (email/senha, sessão por cookie).
+- **Persistência:** `better-sqlite3` direto (sem ORM), WAL + `busy_timeout=5000`.
+- **UI:** shadcn-svelte (button, input, label, card, alert) + Tailwind 4 + `@lucide/svelte`.
+- **Validação:** Zod 4 (fixado via `overrides` — Better Auth exige `.meta`, que só existe no Zod 4).
+- **Infra:** `Dockerfile.app` (multi-stage Node 22-slim) + `docker-compose.app.yml` (named volume `auth_data`).
+
+## Configuração pós-deploy
+1. Definir `BETTER_AUTH_SECRET` no ambiente (`openssl rand -hex 32` ou `npx @better-auth/cli@latest secret`).
+2. Definir `BETTER_AUTH_URL` coerente com a origem servida (CSRF do adapter-node): `http://localhost:5173` em dev, `http://localhost:3000` no Docker, ou a URL pública real em produção.
+3. A migração do schema roda automaticamente no start do container (idempotente) — em dev local, rodar `npm run migrate` uma vez antes do primeiro signup.
+
+## Como reverter (rollback)
+Feature greenfield isolada na branch `feat/auth-sveltekit`. Não há código legado entrelaçado, então:
+- **Antes do merge:** descartar a branch.
+- **Depois do merge:** `git revert -m 1 <merge>` remove todos os arquivos do app.
+- **Dados:** o único dado é o SQLite local de contas de teste — sem PII nem usuários reais. Reset = apagar o `.sqlite` ou `docker compose -f docker-compose.app.yml down -v`. Sem feature flag (a feature é o app inteiro).
+
+## Limitações conhecidas
+Não-objetivos da feature (deixados para iterações futuras):
+- Reset/troca de senha e verificação de email.
+- MFA/2FA, passkeys, login social/OAuth.
+- Rate limiting, anti-bruteforce, captcha.
+- Papéis/permissões (RBAC).
+- Deploy de produção com HTTPS gerenciado — o foco é rodar localmente.
