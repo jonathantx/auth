@@ -1,4 +1,5 @@
 ---
+title: "TASK-002 — Camada de dados: repositório + schemas zod"
 type: task
 id: TASK-002
 slug: todo-list

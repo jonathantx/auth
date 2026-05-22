@@ -1,4 +1,5 @@
 ---
+title: "TASK-003 — Componentes de UI da Todo List"
 type: task
 id: TASK-003
 slug: todo-list

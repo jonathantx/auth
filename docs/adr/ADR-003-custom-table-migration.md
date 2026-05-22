@@ -1,3 +1,8 @@
+---
+title: "ADR-003 - Migration de tabelas custom fora do better-auth"
+description: "Decisao sobre migrations SQL idempotentes para tabelas de dominio fora do schema do Better Auth."
+---
+
 # ADR-003 — Migration de tabelas custom fora do better-auth
 
 **Status:** Aceito

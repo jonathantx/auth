@@ -1,4 +1,5 @@
 ---
+title: "Telas protegidas + Todo List por usuário"
 type: change
 kind: feature
 slug: todo-list

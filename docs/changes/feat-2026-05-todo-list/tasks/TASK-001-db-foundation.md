@@ -1,4 +1,5 @@
 ---
+title: "TASK-001 — Foundation: conexão compartilhada + migration da tabela todo"
 type: task
 id: TASK-001
 slug: todo-list

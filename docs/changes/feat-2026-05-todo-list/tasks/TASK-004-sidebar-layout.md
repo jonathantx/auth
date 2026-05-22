@@ -1,4 +1,5 @@
 ---
+title: "TASK-004 — Sidebar de navegação no layout protegido"
 type: task
 id: TASK-004
 slug: todo-list

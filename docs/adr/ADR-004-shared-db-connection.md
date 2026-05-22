@@ -1,3 +1,7 @@
+---
+title: "ADR-004 — Conexão SQLite compartilhada e camada de acesso a dados"
+---
+
 # ADR-004 — Conexão SQLite compartilhada e camada de acesso a dados
 
 **Status:** Aceito

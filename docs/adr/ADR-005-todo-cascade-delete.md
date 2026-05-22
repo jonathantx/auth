@@ -1,3 +1,7 @@
+---
+title: "ADR-005 — Exclusão de tarefas em cascata ao deletar conta (LGPD)"
+---
+
 # ADR-005 — Exclusão de tarefas em cascata ao deletar conta (LGPD)
 
 **Status:** Aceito

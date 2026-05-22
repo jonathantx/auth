@@ -1,4 +1,5 @@
 ---
+title: "SPEC — Telas protegidas + Todo List por usuário"
 type: spec
 kind: feature
 slug: todo-list

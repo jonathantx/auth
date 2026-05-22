@@ -1,4 +1,5 @@
 ---
+title: "PLAN-EXEC — Telas protegidas + Todo List por usuário"
 type: plan
 slug: todo-list
 spec: ../02-SPEC.md
