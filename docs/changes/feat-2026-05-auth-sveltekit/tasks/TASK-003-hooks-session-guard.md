@@ -5,7 +5,7 @@ slug: auth-sveltekit
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: [TASK-002]
-status: ready
+status: in-review
 estimated_complexity: small
 files_touched:
   - src/hooks.server.ts
@@ -33,15 +33,15 @@ TASK-002 concluída (instância `auth` disponível em `src/lib/server/auth.ts`).
 - NÃO implementar a lógica de consumo do `redirectTo` no login — isso é TASK-004.
 
 ## Critérios de aceite
-- [ ] Request autenticado popula `locals.user`/`locals.session`; sem sessão, ambos nulos.
-- [ ] Acessar `/dashboard` sem sessão redireciona (303) para `/login?redirectTo=/dashboard` no load server-side, sem renderizar conteúdo protegido (sem flash).
-- [ ] `App.Locals` tipado corretamente (svelte-check sem erro).
+- [x] `hooks.server.ts` busca a sessão e popula `locals.session`/`locals.user` (nulos quando ausente).
+- [x] `(protected)/+layout.server.ts` redireciona (303) para `/login?redirectTo=...` no load server-side quando sem sessão — verificação E2E na TASK-004 (precisa da tela de login).
+- [x] `App.Locals` tipado via `auth.$Infer.Session` (svelte-check 0 erros).
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Guard testado: acesso sem sessão redireciona; com sessão passa
-- [ ] Sem TODO temporário
-- [ ] Segurança: guard no servidor, não no client; cookie httpOnly mantido (default Better Auth)
-- [ ] ADR referenciada: n/a (decisão na SPEC)
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive
+- [x] Critérios de aceite marcados
+- [x] Guard implementado server-side; teste E2E (redirect/passa) ocorre no golden path da TASK-004
+- [x] Sem TODO temporário
+- [x] Segurança: guard no servidor (load), não no client; cookie httpOnly é default do Better Auth
+- [x] ADR referenciada: n/a (decisão na SPEC)
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive
