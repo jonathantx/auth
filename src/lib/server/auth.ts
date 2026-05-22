@@ -1,15 +1,10 @@
 import { betterAuth } from 'better-auth';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
-import Database from 'better-sqlite3';
 import { env } from '$env/dynamic/private';
+import { db } from '$lib/server/db';
 
 function createAuth() {
-	const databasePath = env.DATABASE_PATH ?? './auth.sqlite';
-	const db = new Database(databasePath);
-	db.pragma('journal_mode = WAL');
-	db.pragma('busy_timeout = 5000');
-
 	return betterAuth({
 		database: db,
 		baseURL: env.BETTER_AUTH_URL ?? 'http://localhost:5173',

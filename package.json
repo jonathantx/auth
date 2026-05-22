@@ -9,7 +9,7 @@
     "preview": "node build",
     "start": "node build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "migrate": "node --experimental-strip-types scripts/migrate.ts"
+    "migrate": "node --experimental-strip-types scripts/migrate.ts && node --experimental-strip-types scripts/migrate-todos.ts"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^5.4.0",

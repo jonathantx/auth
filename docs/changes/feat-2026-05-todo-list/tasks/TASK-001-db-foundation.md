@@ -5,7 +5,7 @@ slug: todo-list
 spec: ../02-SPEC.md
 parallelism: sequential
 depends_on: []
-status: ready
+status: in-review
 estimated_complexity: medium
 files_touched:
   - src/lib/server/db.ts
@@ -39,20 +39,20 @@ Nenhuma.
 - NÃO alterar o comportamento observável do better-auth (login/signup devem continuar funcionando).
 
 ## Critérios de aceite
-- [ ] `db.ts` exporta uma conexão única com WAL, busy_timeout e foreign_keys ON.
-- [ ] `auth.ts` usa a conexão de `db.ts`; login e signup continuam funcionando.
-- [ ] `npm run migrate` cria a tabela `todo` e o índice `idx_todo_user_status`, e é idempotente (rodar 2x não falha).
-- [ ] FK `todo.userId → user.id ON DELETE CASCADE` presente; deletar um `user` apaga suas tarefas (verificável via SQL).
-- [ ] CHECK constraints de `status` e `priority` presentes na tabela.
+- [x] `db.ts` exporta uma conexão única com WAL, busy_timeout e foreign_keys ON.
+- [x] `auth.ts` usa a conexão de `db.ts`; login e signup continuam funcionando (svelte-check 0 erros; sem mudança de contrato).
+- [x] `npm run migrate` cria a tabela `todo` e o índice `idx_todo_user_status`, e é idempotente (rodado 2x sem falha).
+- [x] FK `todo.userId → user.id ON DELETE CASCADE` presente; deletar um `user` apaga suas tarefas (verificado via SQL: 1 → 0).
+- [x] CHECK constraints de `status` e `priority` presentes na tabela.
 
 ## DoD
-- [ ] Critérios de aceite marcados
-- [ ] Testes passando (em banco isolado se a task tocar dados)
-- [ ] Sem TODO temporário
-- [ ] Segurança: foreign_keys ON garantido na conexão
-- [ ] ADR referenciada: [ADR-003], [ADR-004], [ADR-005]
-- [ ] files_touched bate com o diff
-- [ ] Doc: deferida para /archive no fim da feature
+- [x] Critérios de aceite marcados
+- [x] Testes passando — validação via SQL (cascade) + svelte-check; suíte automatizada ainda não existe no projeto
+- [x] Sem TODO temporário
+- [x] Segurança: foreign_keys ON garantido na conexão
+- [x] ADR referenciada: [ADR-003], [ADR-004], [ADR-005]
+- [x] files_touched bate com o diff
+- [x] Doc: deferida para /archive no fim da feature
 
 [ADR-003]: ../../../adr/ADR-003-custom-table-migration.md
 [ADR-004]: ../../../adr/ADR-004-shared-db-connection.md
